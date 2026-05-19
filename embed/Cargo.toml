@@ -1,0 +1,21 @@
+[package]
+name = "tkawen-embed"
+version = "0.1.0"
+edition = "2021"
+description = "embed.tkawen.com — partner-embeddable widgets (Rust + Axum + Maud)"
+license = "AGPL-3.0-or-later"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[dependencies]
+axum = { version = "0.7", default-features = false, features = ["http1", "tokio", "macros", "query"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "macros", "signal"] }
+maud = { version = "0.26", features = ["axum"] }
+serde = { version = "1", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
